@@ -18,8 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const activityCard = document.createElement("div");
         activityCard.className = "activity-card";
 
-        const spotsLeft =
-          details.max_participants - details.participants.length;
+        const capacity = details.capacity || details.max_participants;
+        const spotsLeft = capacity - details.participants.length;
 
         // Create participants HTML with delete icons instead of bullet points
         const participantsHTML =
@@ -41,7 +41,12 @@ document.addEventListener("DOMContentLoaded", () => {
           <h4>${name}</h4>
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
+          <p><strong>Location:</strong> ${details.location || "TBD"}</p>
+          <p><strong>Manager:</strong> ${details.manager || "TBD"}</p>
+          <p><strong>Audience:</strong> ${details.audience || "All students"}</p>
+          <p><strong>Status:</strong> ${details.status || "Open"}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          ${details.external_registration_url ? `<p><a href="${details.external_registration_url}" target="_blank" rel="noopener">External registration</a></p>` : ""}
           <div class="participants-container">
             ${participantsHTML}
           </div>
