@@ -25,54 +25,135 @@ activities = {
         "description": "Learn strategies and compete in chess tournaments",
         "schedule": "Fridays, 3:30 PM - 5:00 PM",
         "max_participants": 12,
+        "capacity": 12,
+        "price": 0,
+        "location": "Room 101",
+        "manager": "Coach Lewis",
+        "audience": "All students",
+        "status": "Open",
+        "registration_open": True,
+        "external_registration_url": None,
+        "created_at": "2026-05-28",
         "participants": ["michael@mergington.edu", "daniel@mergington.edu"]
     },
     "Programming Class": {
         "description": "Learn programming fundamentals and build software projects",
         "schedule": "Tuesdays and Thursdays, 3:30 PM - 4:30 PM",
         "max_participants": 20,
+        "capacity": 20,
+        "price": 0,
+        "location": "Computer Lab",
+        "manager": "Ms. Rivera",
+        "audience": "Grades 9-12",
+        "status": "Open",
+        "registration_open": True,
+        "external_registration_url": "https://registration.mergington.edu/programming-class",
+        "created_at": "2026-06-01",
         "participants": ["emma@mergington.edu", "sophia@mergington.edu"]
     },
     "Gym Class": {
         "description": "Physical education and sports activities",
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
+        "capacity": 30,
+        "price": 0,
+        "location": "Gymnasium",
+        "manager": "Coach Adams",
+        "audience": "All students",
+        "status": "Open",
+        "registration_open": True,
+        "external_registration_url": None,
+        "created_at": "2026-05-20",
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
     },
     "Soccer Team": {
         "description": "Join the school soccer team and compete in matches",
         "schedule": "Tuesdays and Thursdays, 4:00 PM - 5:30 PM",
         "max_participants": 22,
+        "capacity": 22,
+        "price": 0,
+        "location": "Soccer Field",
+        "manager": "Coach Patel",
+        "audience": "Grades 10-12",
+        "status": "Open",
+        "registration_open": True,
+        "external_registration_url": None,
+        "created_at": "2026-05-22",
         "participants": ["liam@mergington.edu", "noah@mergington.edu"]
     },
     "Basketball Team": {
         "description": "Practice and play basketball with the school team",
         "schedule": "Wednesdays and Fridays, 3:30 PM - 5:00 PM",
         "max_participants": 15,
+        "capacity": 15,
+        "price": 0,
+        "location": "Gymnasium",
+        "manager": "Coach Bennett",
+        "audience": "Grades 9-12",
+        "status": "Open",
+        "registration_open": True,
+        "external_registration_url": None,
+        "created_at": "2026-05-26",
         "participants": ["ava@mergington.edu", "mia@mergington.edu"]
     },
     "Art Club": {
         "description": "Explore your creativity through painting and drawing",
         "schedule": "Thursdays, 3:30 PM - 5:00 PM",
         "max_participants": 15,
+        "capacity": 15,
+        "price": 5,
+        "location": "Art Studio",
+        "manager": "Ms. Chen",
+        "audience": "All students",
+        "status": "Open",
+        "registration_open": True,
+        "external_registration_url": None,
+        "created_at": "2026-05-30",
         "participants": ["amelia@mergington.edu", "harper@mergington.edu"]
     },
     "Drama Club": {
         "description": "Act, direct, and produce plays and performances",
         "schedule": "Mondays and Wednesdays, 4:00 PM - 5:30 PM",
         "max_participants": 20,
+        "capacity": 20,
+        "price": 0,
+        "location": "Auditorium",
+        "manager": "Mr. Bennett",
+        "audience": "All students",
+        "status": "External Registration",
+        "registration_open": False,
+        "external_registration_url": "https://events.mergington.edu/drama-club",
+        "created_at": "2026-06-02",
         "participants": ["ella@mergington.edu", "scarlett@mergington.edu"]
     },
     "Math Club": {
         "description": "Solve challenging problems and participate in math competitions",
         "schedule": "Tuesdays, 3:30 PM - 4:30 PM",
         "max_participants": 10,
+        "capacity": 10,
+        "price": 0,
+        "location": "Room 204",
+        "manager": "Mr. Thompson",
+        "audience": "Grades 9-12",
+        "status": "Open",
+        "registration_open": True,
+        "external_registration_url": None,
+        "created_at": "2026-05-29",
         "participants": ["james@mergington.edu", "benjamin@mergington.edu"]
     },
     "Debate Team": {
         "description": "Develop public speaking and argumentation skills",
         "schedule": "Fridays, 4:00 PM - 5:30 PM",
         "max_participants": 12,
+        "capacity": 12,
+        "price": 0,
+        "location": "Room 110",
+        "manager": "Ms. Alvarez",
+        "audience": "Grades 10-12",
+        "status": "Open",
+        "registration_open": True,
+        "external_registration_url": None,
+        "created_at": "2026-05-25",
         "participants": ["charlotte@mergington.edu", "henry@mergington.edu"]
     }
 }
@@ -103,6 +184,20 @@ def signup_for_activity(activity_name: str, email: str):
         raise HTTPException(
             status_code=400,
             detail="Student is already signed up"
+        )
+
+    # Validate registration state and capacity
+    if not activity.get("registration_open", True):
+        raise HTTPException(
+            status_code=400,
+            detail="Registration for this activity is closed"
+        )
+
+    capacity = activity.get("capacity", activity.get("max_participants", 0))
+    if len(activity["participants"]) >= capacity:
+        raise HTTPException(
+            status_code=400,
+            detail="Activity is full"
         )
 
     # Add student

@@ -47,4 +47,12 @@ The application uses a simple data model with meaningful identifiers:
    - Name
    - Grade level
 
+3. **Activity metadata** - Each activity now includes richer registration data:
+   - Capacity and availability
+   - Location
+   - Manager
+   - Audience
+   - Status and registration state
+   - External registration URL
+
 All data is stored in memory, which means data will be reset when the server restarts.
